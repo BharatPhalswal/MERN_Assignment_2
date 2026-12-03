@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gadget Store</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fff8f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header, footer {
+            background-color: #663399;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .product {
+            background-color: white;
+            max-width: 450px;
+            margin: 25px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        img {
+            width: 220px;
+            border-radius: 8px;
+        }
+
+        .price {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        ul {
+            text-align: left;
+        }
+
+        input {
+            padding: 8px;
+            width: 60px;
+        }
+
+        button {
+            background-color: #663399;
+            color: white;
+            padding: 9px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .product {
+                width: 90%;
+                box-sizing: border-box;
+            }
+
+            img {
+                width: 170px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Gadget Store</h1>
+        <p>Explore Our Latest Products</p>
+    </header>
+
+    <main class="product">
+
+        <img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg"
+             alt="Wireless Headphones">
+
+        <h2>Bluetooth Headphones</h2>
+
+        <p>Enjoy clear sound and comfortable listening with our wireless headphones.</p>
+
+        <p class="price">Price: ₹1999</p>
+
+        <p><b>Category:</b> Electronic Gadgets</p>
+
+        <h3>Product Features</h3>
+
+        <ul>
+            <li>Wireless Connectivity</li>
+            <li>Noise Reduction</li>
+            <li>Comfortable Design</li>
+            <li>Rechargeable Battery</li>
+        </ul>
+
+        <label for="quantity">Select Quantity:</label>
+        <input type="number" id="quantity" value="1" min="1">
+
+        <br><br>
+
+        <button onclick="calculate()">Check Total</button>
+
+        <h3 id="total"></h3>
+
+    </main>
+
+    <footer>
+        <p>Gadget Store | Thank You for Visiting</p>
+    </footer>
+
+    <script>
+        function calculate() {
+            var quantity = document.getElementById("quantity").value;
+
+            if (quantity < 1 || quantity == "") {
+                document.getElementById("total").innerHTML = "Enter a valid quantity";
+            } else {
+                var amount = 1999 * quantity;
+                document.getElementById("total").innerHTML = "Total Amount: ₹" + amount;
+            }
+        }
+    </script>
+
+</body>
+</html>
